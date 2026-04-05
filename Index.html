@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghost Range Sniper — BHW Thread | Full Preview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:flex;justify-content:center;padding:2rem 1rem;font-family:'Segoe UI',sans-serif}
+.w{background:#0e0e0e;color:#c0c0b0;font-size:13px;line-height:1.7;padding:1.8rem;max-width:900px;width:100%}
+
+/* HERO */
+.hero{background:#080c08;border:1px solid #1a2e1a;border-radius:8px;padding:2rem 1.4rem;text-align:center;margin-bottom:1.3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#4ade80 30%,#FFD700 50%,#4ade80 70%,transparent)}
+.hero-tag{font-size:10.5px;color:#4ade80;letter-spacing:3px;margin-bottom:8px;font-weight:600}
+.hero h1{font-size:26px;font-weight:800;color:#FFD700;margin-bottom:4px}
+.hero h2{font-size:16px;color:#e8e8e8;margin-bottom:10px}
+.hero .tagline{color:#5a7a5a;font-size:12px;margin-bottom:12px;letter-spacing:.5px}
+.hero .tags{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.hero .tag{border:1px solid #2a4a2a;background:#0a140a;color:#4ade80;font-size:11.5px;padding:3px 14px;border-radius:12px;font-weight:600}
+.hero .badge{background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.3);color:#FF6B35;font-weight:700;font-size:13px;display:inline-block;padding:6px 24px;border-radius:20px}
+.hero .sub-desc{margin-top:12px;font-size:12px;color:#3a4a3a;line-height:1.6}
+
+/* Trust bar */
+.trust-bar{text-align:center;background:#0d120d;border:1px solid #1a2a1a;border-radius:6px;padding:10px 14px;margin-bottom:1.2rem;font-size:12.5px;color:#5a7a5a}
+.trust-bar strong{color:#4ade80}
+
+/* Featured */
+.featured{text-align:center;margin-bottom:1.2rem}
+.featured .lbl{font-size:11px;color:#333;letter-spacing:2px;margin-bottom:8px}
+.pubs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pub{background:#141414;border:1px solid #1e1e1e;border-radius:4px;padding:4px 12px;font-size:12px;color:#777;font-style:italic}
+
+/* Divider */
+.div{border:none;border-top:1px solid #191919;margin:1.3rem 0}
+.sec-title{color:#FFD700;font-size:15px;font-weight:700;text-align:center;margin-bottom:.5rem}
+.sec-sub{color:#444;font-size:12px;text-align:center;margin-bottom:.9rem;line-height:1.5}
+.body-text{color:#8a8a7a;font-size:12.5px;line-height:1.72;margin-bottom:1rem}
+.body-text strong{color:#d4d4c4}
+
+/* Who is this for */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.who-box{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:13px 14px}
+.who-box h4{font-size:13px;font-weight:700;margin-bottom:8px}
+.who-box.yes h4{color:#4ade80}
+.who-box.no h4{color:#ff6b6b}
+.who-box ul{list-style:none;padding:0}
+.who-box ul li{font-size:12px;color:#6a6a5a;padding:4px 0;border-bottom:1px solid #181818;display:flex;gap:6px}
+.who-box ul li:last-child{border:none}
+.who-box.yes ul li::before{content:'✅';flex-shrink:0}
+.who-box.no ul li::before{content:'❌';flex-shrink:0}
+
+/* Benefits */
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:1rem}
+.benefit{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:13px 14px}
+.benefit h4{color:#FFD700;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.benefit p{color:#6a6a5a;font-size:12px;line-height:1.55}
+
+/* Results */
+.results-bar{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.results-bar h4{color:#FFD700;font-size:12.5px;font-weight:700;margin-bottom:8px}
+.result-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #181818;font-size:12px}
+.result-row:last-child{border:none}
+.dot{color:#4ade80;flex-shrink:0}
+.result-row .lbl{color:#777}
+.result-row .val{color:#e0e0d0;font-weight:600;margin-left:auto}
+.gsc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.gsc-card{background:#0e0e0e;border:1px solid #1a1a1a;border-radius:5px;padding:8px;text-align:center}
+.gsc-card .v{font-size:16px;font-weight:700;color:#FFD700}
+.gsc-card .l{font-size:10px;color:#444;margin-top:2px}
+.roi-box{text-align:center;background:#0e120e;border:1px solid #1e2e1e;border-radius:6px;padding:14px;margin-bottom:1rem}
+.roi-box .headline{font-size:20px;font-weight:800;color:#FFD700;margin-bottom:4px}
+.roi-box .sub{font-size:12px;color:#5a6a5a}
+
+/* Pricing */
+.pricing-intro{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:12px 16px;text-align:center;margin-bottom:10px;font-size:12px;color:#8a8a7a;line-height:1.6}
+.pricing-intro strong{color:#d4d4c4}
+.pricing-note{text-align:center;font-size:12px;color:#777;font-weight:600;margin-bottom:10px}
+.pkg-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.pkg-card{background:#111;border:1px solid #252525;border-radius:8px;overflow:hidden;text-align:center}
+.pkg-card.featured{border-color:#FFD700}
+.pkg-header{background:#1a1a0a;border-bottom:1px solid #252525;padding:12px 10px}
+.pkg-card.featured .pkg-header{background:#1e1a00;border-color:#FFD700}
+.pkg-header h3{color:#FFD700;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.pkg-header .type{color:#555;font-size:11px}
+.pkg-body{padding:14px 10px}
+.pkg-price{font-size:28px;font-weight:800;color:#fff;margin-bottom:2px}
+.pkg-off{font-size:16px;font-weight:700;color:#FF6B35;margin-bottom:10px}
+.pkg-off span{font-size:10px;color:#444;font-weight:400}
+.pkg-features{list-style:none;margin-bottom:14px;text-align:left}
+.pkg-features li{font-size:11.5px;color:#7a7a6a;padding:4px 0;display:flex;gap:6px;border-bottom:1px solid #181818}
+.pkg-features li:last-child{border:none}
+.pkg-features li::before{content:'✅';flex-shrink:0;font-size:11px}
+.pkg-btn{background:#1a1a0a;border:1px solid #FFD700;color:#FFD700;font-size:12px;font-weight:700;padding:7px 16px;border-radius:20px;display:inline-block}
+.refund-box{background:#0e0e0e;border:1px solid #1a1a1a;border-radius:6px;padding:10px 14px;text-align:center;font-size:12px;color:#444;margin-bottom:1rem}
+
+/* Report table */
+table.report{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1rem}
+table.report th{background:#151515;color:#FFD700;padding:7px 10px;text-align:left;border-bottom:1px solid #222;font-size:11.5px}
+table.report td{padding:7px 10px;border-bottom:1px solid #181818;color:#7a7a6a;vertical-align:top}
+table.report tr:hover td{background:#131313}
+table.report td:first-child{color:#c4c4b4;font-weight:600}
+
+/* Comparison table */
+table.cmp{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:1rem}
+table.cmp th{padding:7px 10px;text-align:left;border-bottom:1px solid #222;font-size:11.5px}
+table.cmp th:first-child{background:#151515;color:#888}
+table.cmp th:nth-child(2){background:#0d180d;color:#4ade80}
+table.cmp th:nth-child(3){background:#151515;color:#555}
+table.cmp td{padding:7px 10px;border-bottom:1px solid #181818;font-size:11.5px}
+table.cmp td:first-child{color:#888}
+table.cmp td:nth-child(2){color:#4ade80;background:#0a130a}
+table.cmp td:nth-child(3){color:#555}
+table.cmp .note{text-align:center;font-size:11.5px;color:#3a4a3a;margin-top:6px}
+
+/* 7 steps */
+.steps{display:flex;flex-direction:column;margin-bottom:1rem}
+.step-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #161616}
+.step-item:last-child{border:none}
+.step-num{background:#1a1a0a;border:1px solid #2a2a1a;color:#FFD700;font-size:11px;font-weight:700;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-content h4{color:#d4d4c4;font-size:12.5px;font-weight:700;margin-bottom:3px}
+.step-content p{color:#6a6a5a;font-size:12px;line-height:1.55}
+
+/* Process */
+.process-item{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:12px 14px;border-left:3px solid #FFD700;margin-bottom:9px}
+.process-item.alt{border-left-color:#555}
+.process-item h4{color:#FFD700;font-size:13px;font-weight:700;margin-bottom:6px}
+.process-item p{color:#6a6a5a;font-size:12px;line-height:1.6}
+
+/* Why choose */
+.why-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:1rem}
+.why{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:12px 13px}
+.why h4{color:#FFD700;font-size:12px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.why p{color:#5a5a4a;font-size:11.5px;line-height:1.5}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:1rem}
+.rv{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:11px 13px;border-left:3px solid #FFD700}
+.rv.alt{border-left-color:#555}
+.rv-head{display:flex;justify-content:space-between;margin-bottom:4px}
+.rv-name{font-weight:700;color:#FFD700;font-size:12px}
+.rv-date{color:#333;font-size:10.5px}
+.stars{color:#FFD700;font-size:11px;margin-bottom:5px}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
+.pill{background:#1a1a1a;border:1px solid #242424;color:#606050;font-size:10.5px;padding:2px 7px;border-radius:10px}
+.pill strong{color:#aaa}
+.rv-text{font-size:11.5px;color:#555;line-height:1.5;font-style:italic}
+
+/* Callout quotes */
+.quote-callout{text-align:center;background:#0d0d0d;border:1px solid #1e1e1e;border-radius:6px;padding:14px 20px;margin-bottom:9px;border-left:4px solid #FFD700}
+.quote-callout .q{font-size:14px;color:#d4d4c4;font-style:italic;line-height:1.6;margin-bottom:5px}
+.quote-callout .q strong{color:#FFD700}
+.quote-callout .attr{font-size:11px;color:#444}
+
+/* Objections */
+.obj-item{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:12px 14px;margin-bottom:9px}
+.obj-q{color:#FF6B35;font-size:12.5px;font-weight:700;margin-bottom:5px}
+.obj-a{color:#6a6a5a;font-size:12px;line-height:1.6}
+
+/* Order flow */
+.flow-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.flow-step{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:10px 13px;border-left:3px solid #FFD700}
+.flow-step.alt{border-left-color:#4ade80}
+.flow-step .fs-num{color:#FFD700;font-size:10.5px;font-weight:700;letter-spacing:1px;margin-bottom:3px}
+.flow-step .fs-title{color:#d4d4c4;font-size:12px;font-weight:700;margin-bottom:3px}
+.flow-step .fs-desc{color:#5a5a4a;font-size:11.5px;line-height:1.45}
+
+/* Consultation box */
+.consult-box{text-align:center;background:#0a140a;border:1px solid #1e3a1e;border-radius:8px;padding:16px;margin-bottom:1rem}
+.consult-box h3{color:#4ade80;font-size:16px;font-weight:700;margin-bottom:6px}
+.consult-box p{color:#4a6a4a;font-size:12.5px;line-height:1.6;margin-bottom:8px}
+.consult-box .cta-line{color:#d4d4c4;font-size:13px;font-weight:600}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.faq-item{background:#121212;border:1px solid #1e1e1e;border-radius:6px;padding:10px 12px}
+.fq{color:#FFD700;font-size:12px;font-weight:700;margin-bottom:3px}
+.fa{color:#5a5a4a;font-size:11.5px;line-height:1.45}
+
+/* CTA gaming */
+.cta{background:#080c08;border:1px solid #1a2e1a;border-radius:8px;padding:1.8rem 1.4rem;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#4ade80 30%,#FFD700 50%,#4ade80 70%,transparent)}
+.cta h2{font-size:28px;font-weight:800;color:#FFD700;letter-spacing:2px;margin-bottom:6px}
+.cta h3{font-size:16px;color:#e0e0e0;margin-bottom:10px}
+.cta .desc{color:#4a5a4a;font-size:12.5px;margin-bottom:14px;line-height:1.6}
+.cta .dm-box{background:#0e140e;border:1px solid #1e2e1e;border-radius:6px;display:inline-block;padding:8px 22px;margin-bottom:10px;color:#4ade80;font-weight:600;font-size:13px;letter-spacing:.3px}
+.cta .warn{color:#FF6B35;font-weight:700;font-size:13px;margin-bottom:8px}
+.cta .handle{color:#2a3a2a;font-size:11px}
+</style>
+</head>
+<body>
+<div class="w">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">👻 Ghost Range Sniper &nbsp;·&nbsp; @theeliteseo &nbsp;·&nbsp; BHW Verified Seller</div>
+  <h1>GHOST RANGE SNIPER</h1>
+  <h2>POWER-PACKED NICHE EDITS — RANK LIKE A PRO</h2>
+  <div class="tagline">One Shot. One Link. One Leaderboard Position Gained.</div>
+  <div class="tags"><span class="tag">Real Outreach</span><span class="tag">Real Placements</span><span class="tag">Real Results</span></div>
+  <div class="badge">⏰ LIMITED TIME: 40% OFF — Mention This Thread When Ordering</div>
+  <div class="sub-desc">Niche Edit link building allows you to get links placed in aged, high-quality posts that often have incoming links and genuine traffic. Since these pages are old, you will benefit from their existing authority — giving you a head start on the competition. <strong style="color:#4a6a4a">This service is like broken link building on steroids.</strong></div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar"><strong>15+</strong> Verified BHW Reviews &nbsp;·&nbsp; <strong>100%</strong> Manual Outreach &nbsp;·&nbsp; <strong>5–7 Day</strong> Average TAT &nbsp;·&nbsp; <strong>24hr</strong> Response Guarantee &nbsp;·&nbsp; <strong>Permanent</strong> Placements &nbsp;·&nbsp; <strong>Free</strong> Niche Consultation</div>
+
+<!-- FEATURED IN -->
+<div class="featured">
+  <div class="lbl">As Featured In</div>
+  <div class="pubs"><span class="pub">The Mercury News</span><span class="pub">Website Magazine</span><span class="pub">QuickSprout</span><span class="pub">Search Engine Journal</span><span class="pub">LA Progressive</span><span class="pub">Instapage</span></div>
+</div>
+
+<hr class="div">
+
+<!-- WHO IS THIS FOR -->
+<div class="sec-title">🎯 WHO IS THIS SERVICE FOR?</div>
+<div class="body-text" style="text-align:center">This service is built for people who are serious about rankings — not people who want to gamble $20 on a link and hope for a miracle.</div>
+<div class="who-grid">
+  <div class="who-box yes"><h4>✅ You're in the right place if:</h4><ul>
+    <li>You have a money site or client site that needs real, sustainable authority</li>
+    <li>You've tried cheap links and seen them penalised, deindexed, or do nothing</li>
+    <li>You understand quality link building is an investment, not an expense</li>
+    <li>You want a seller who communicates clearly, delivers on time, documents everything</li>
+    <li>You work in legal, SaaS, real estate, health, finance, ecommerce, home services</li>
+  </ul></div>
+  <div class="who-box no"><h4>❌ This service is NOT for you if:</h4><ul>
+    <li>You want the cheapest possible link regardless of quality</li>
+    <li>You need 50 links delivered in 48 hours from a bulk blast</li>
+    <li>You're looking for PBNs, link farms, or automated placements</li>
+    <li>You expect Page 1 results overnight from a single link</li>
+  </ul></div>
+</div>
+
+<hr class="div">
+
+<!-- WHAT ARE NICHE EDITS -->
+<div class="sec-title">WHAT ARE NICHE EDITS?</div>
+<div class="body-text">Niche edit link building is a tactic in which a <strong>contextual link is added into an existing piece of content</strong>. Manual niche edits are done by contacting sites directly and asking or bartering to get your link added to a relevant post.<br><br>Unlike a guest post — where you start from zero on a page Google has never seen — a niche edit leverages a page that has already aged, accumulated backlinks, and earned organic traffic over months or years. Your link inherits all of that established authority from day one.</div>
+
+<hr class="div">
+
+<!-- 4 BENEFITS -->
+<div class="sec-title">QUALITY NICHE EDIT LINKS HELP YOU RANK HIGHER</div>
+<div class="benefits">
+  <div class="benefit"><h4>🔗 AUTHORITY LINKS</h4><p>Strategic link building efforts can help you earn placements on relevant, high-authority websites within your niche. This visibility to an already engaged audience enhances your credibility and fosters trust among potential customers.</p></div>
+  <div class="benefit"><h4>🔍 BETTER SEARCH ENGINE VISIBILITY</h4><p>Quality niche edits and anchor texts can catapult your rankings, generating more traffic and conversions. We focus on finding the right combination of placement, anchor, and page context for the strongest possible ranking signal.</p></div>
+  <div class="benefit"><h4>🎯 INCREASED TOPICAL RELEVANCY</h4><p>Relevancy is vital when it comes to link building. Getting links on existing pages directly related to your audience sends a strong relevancy signal to Google — far more valuable than chasing raw DA or DR numbers alone.</p></div>
+  <div class="benefit"><h4>⚡ QUICK & SCALABLE</h4><p>Since you don't have to create new content for every placement, you can get relevant contextual links at scale — with a quick turnaround time. The most efficient way to build a powerful, natural-looking backlink profile.</p></div>
+</div>
+
+<hr class="div">
+
+<!-- DO THEY WORK -->
+<div class="sec-title">DO NICHE EDIT LINK INSERTIONS ACTUALLY WORK?</div>
+<div class="body-text"><strong>Niche edits should only account for about 1/3 of your monthly link acquisitions.</strong> On our projects, niche edit links are used in combination with guest posting to produce strong gains — even for newer sites.</div>
+<div class="results-bar">
+  <h4>Genuine Traffic & DR — Verified via SEMrush and Ahrefs</h4>
+  <div class="result-row"><span class="dot">✅</span><span class="lbl">Organic Traffic: 176,653/month</span><span class="val">Domain Rating: 42</span></div>
+  <div class="result-row"><span class="dot">✅</span><span class="lbl">Organic Traffic: 149,814/month</span><span class="val">Domain Rating: 51</span></div>
+  <div class="result-row"><span class="dot">✅</span><span class="lbl">Organic Traffic: 28,489/month</span><span class="val">Domain Rating: 30</span></div>
+</div>
+<div class="results-bar">
+  <h4>Google Search Console — Verified Client Results</h4>
+  <div class="gsc-grid">
+    <div class="gsc-card"><div class="v">50.5K</div><div class="l">Total Clicks</div></div>
+    <div class="gsc-card"><div class="v">1.74M</div><div class="l">Total Impressions</div></div>
+    <div class="gsc-card"><div class="v">2.9%</div><div class="l">Average CTR</div></div>
+    <div class="gsc-card"><div class="v">14.6</div><div class="l">Avg. Position</div></div>
+  </div>
+  <div class="result-row" style="margin-top:8px"><span class="dot">✅</span><span class="lbl">Second client: 866 total clicks → 187K total impressions (GSC verified)</span></div>
+  <div class="result-row"><span class="dot">✅</span><span class="lbl">Long-term organic growth: 108,667 organic visits/month</span></div>
+</div>
+<div class="roi-box">
+  <div style="font-size:12px;color:#4a5a4a;margin-bottom:5px">Does this sound too good to be true? Let our work speak for itself.</div>
+  <div class="headline">📈 PAGE 7 TO PAGE 1</div>
+  <div class="sub">in 45 days for a buyer keyword costing almost $50 per click. <strong style="color:#777">Talk about ROI.</strong></div>
+</div>
+
+<hr class="div">
+
+<!-- PRICING -->
+<div class="sec-title">NICHE EDITS PRICING & PACKAGES</div>
+<div class="pricing-intro">Domain Authority, Domain Rating, and many other 3rd party metrics can help find good link opportunities, especially for guest posting and other link outreach tactics. However, for Niche Edits, we have found the single important factor to be <strong>relevancy</strong> — which is why we offer just one tier of niche edit links, not based upon DA or DR.</div>
+<div class="pricing-note">Click "PURCHASE" and order as few or as many links as you need. If you need 50+ links per order, contact us for bulk pricing options.</div>
+<div class="pkg-grid">
+  <div class="pkg-card">
+    <div class="pkg-header"><h3>1 NICHE EDIT LINK</h3><div class="type">Relevant Link in Existing Content</div></div>
+    <div class="pkg-body"><div class="pkg-price">$149</div><div class="pkg-off">~$89 <span>after 40% off</span></div><ul class="pkg-features"><li>Do-Follow Links</li><li>500+ Referring Domains</li><li>27 Point Quality Check</li></ul><div class="pkg-btn">► PURCHASE ◄</div><div style="font-size:10px;color:#2a2a2a;margin-top:5px">DM to Order</div></div>
+  </div>
+  <div class="pkg-card featured">
+    <div class="pkg-header"><h3>5 NICHE EDIT LINKS</h3><div class="type">Relevant Link in Existing Content</div></div>
+    <div class="pkg-body"><div class="pkg-price">$745</div><div class="pkg-off">~$447 <span>after 40% off</span></div><ul class="pkg-features"><li>Do-Follow Links</li><li>500+ Referring Domains</li><li>27 Point Quality Check</li></ul><div class="pkg-btn">► PURCHASE ◄</div><div style="font-size:10px;color:#2a2a2a;margin-top:5px">DM to Order</div></div>
+  </div>
+  <div class="pkg-card">
+    <div class="pkg-header"><h3>10 NICHE EDIT LINKS</h3><div class="type">Relevant Link in Existing Content</div></div>
+    <div class="pkg-body"><div class="pkg-price">$1490</div><div class="pkg-off">~$894 <span>after 40% off</span></div><ul class="pkg-features"><li>Do-Follow Links</li><li>500+ Referring Domains</li><li>27 Point Quality Check</li></ul><div class="pkg-btn">► PURCHASE ◄</div><div style="font-size:10px;color:#2a2a2a;margin-top:5px">DM to Order</div></div>
+  </div>
+</div>
+<div class="refund-box"><strong>🔒 REFUND POLICY:</strong> In any case we are not able to deliver the work within the given deadline, we will issue a full refund. There will be no refund once the process has started.</div>
+
+<hr class="div">
+
+<!-- SAMPLE REPORT -->
+<div class="sec-title">📋 WHAT YOU ACTUALLY RECEIVE — SAMPLE REPORT BREAKDOWN</div>
+<div class="sec-sub">Every order comes with a full after-action report. Here's exactly what's inside — no surprises.</div>
+<table class="report">
+  <tr><th>Report Element</th><th>What It Shows</th><th>Why It Matters</th></tr>
+  <tr><td>Live Placement URL</td><td>Direct link to the page where your link is live</td><td>Verify it yourself in seconds — no guesswork</td></tr>
+  <tr><td>Anchor Text Used</td><td>Exact anchor and surrounding sentence shown</td><td>Confirms natural insertion, no forced placement</td></tr>
+  <tr><td>Target URL Confirmed</td><td>Your URL is live and pointing correctly</td><td>No redirects, no wrong destination</td></tr>
+  <tr><td>Host Site Traffic Screenshot</td><td>SEMrush or Ahrefs organic traffic data</td><td>Real traffic verified — not inflated claims</td></tr>
+  <tr><td>Domain Rating / DA Screenshot</td><td>Ahrefs DR + Moz DA at time of placement</td><td>Full transparency on site authority</td></tr>
+  <tr><td>Referring Domains Count</td><td>Number of unique domains linking to host</td><td>500+ RD threshold confirmed</td></tr>
+  <tr><td>Link Type Confirmation</td><td>Do-Follow status confirmed post-placement</td><td>You are not paying for a NoFollow</td></tr>
+  <tr><td>Indexing Status</td><td>Page confirmed indexed or indexing underway</td><td>Google can see and count your link</td></tr>
+</table>
+<div style="text-align:center;font-size:12px;color:#333;margin-bottom:1rem">No vague "your link is live" messages. Full documentation — every single order, no exceptions.</div>
+
+<hr class="div">
+
+<!-- VS TABLE -->
+<div class="sec-title">⚔️ ELITESEO VS OTHER BHW LINK SELLERS</div>
+<div class="sec-sub">Not all link building services on BHW are equal. Here's what separates precision from bulk.</div>
+<table class="cmp">
+  <tr><th>What You're Evaluating</th><th>EliteSEO</th><th>Typical Bulk BHW Seller</th></tr>
+  <tr><td>Outreach Method</td><td>100% manual, personalised per site</td><td>Automated templates, mass blast</td></tr>
+  <tr><td>Site Selection</td><td>Niche-relevant, real business, 27-point check</td><td>Rotating inventory, often recycled</td></tr>
+  <tr><td>Link Farm Risk</td><td>Zero — real sites with real audiences</td><td>High — many use "Write for Us" networks</td></tr>
+  <tr><td>Niche Relevance</td><td>Core requirement — non-negotiable</td><td>Optional or generic multi-niche</td></tr>
+  <tr><td>Anchor Text Control</td><td>You choose — placed naturally</td><td>Pre-set or limited options</td></tr>
+  <tr><td>Delivery Report</td><td>Full: URL, traffic, DR, DA, indexing, anchor</td><td>Basic URL only, or no report</td></tr>
+  <tr><td>Communication</td><td>Active, responsive, 24hr reply guarantee</td><td>Slow responses, templated replies</td></tr>
+  <tr><td>Placement Permanence</td><td>Permanent — no removal</td><td>Often removed after 30–90 days</td></tr>
+  <tr><td>Google Penalty Risk</td><td>Minimal — clean, natural, undetectable</td><td>Higher — SpamBrain catches footprints</td></tr>
+</table>
+<div class="cmp note" style="color:#333;font-size:12px;margin-bottom:1rem">We're not the cheapest option on BHW. We're the option that actually works — and that your site won't need to recover from six months later.</div>
+
+<hr class="div">
+
+<!-- 7 STEPS -->
+<div class="sec-title">HOW OUR NICHE EDIT SERVICE WORKS</div>
+<div class="sec-sub">A thorough, research-driven approach that gets results. Here is a breakdown of the way we build niche edits.</div>
+<div class="steps">
+  <div class="step-item"><div class="step-num">01</div><div class="step-content"><h4>NICHE & TARGET AUDIENCE ANALYSIS</h4><p>Our niche edit service includes a customized approach to matching link placements to your industry. Our team identifies highly relevant topics that resonate with your audience and pinpoints the websites and information they are most likely to engage with.</p></div></div>
+  <div class="step-item"><div class="step-num">02</div><div class="step-content"><h4>WEBSITE SCREENING</h4><p>After gaining a clear understanding of your target audience, we match this with niche edit websites that closely align with your goals. We conduct a thorough review to ensure you receive a highly relevant placement — with topic alignment, strong rankings, and steady traffic.</p></div></div>
+  <div class="step-item"><div class="step-num">03</div><div class="step-content"><h4>OUTREACH AND NEGOTIATION</h4><p>Our team uses a personalized approach to niche edit outreach and negotiation processes. By highlighting the mutual benefits of niche edits, we can better negotiate — which benefits both the website owner and your business.</p></div></div>
+  <div class="step-item"><div class="step-num">04</div><div class="step-content"><h4>LINK AND ANCHOR TEXT SELECTION</h4><p>Where your links direct traffic and the associated anchor text are just as important as the niche edit placement itself. We focus on providing value to users by ensuring the links appear natural and contextually relevant — not spammy or overly promotional.</p></div></div>
+  <div class="step-item"><div class="step-num">05</div><div class="step-content"><h4>CONTENT UPDATE AND LINK INSERTION</h4><p>We update the content if necessary and insert the desired link in a way that offers value to the reader, providing a consistent, highly relevant flow of traffic to your website. We follow SEO guidelines and ensure the website owner is satisfied before moving on.</p></div></div>
+  <div class="step-item"><div class="step-num">06</div><div class="step-content"><h4>QUALITY ASSURANCE AND TESTING</h4><p>ELITESEO's niche edit services include quality assurance and testing to ensure the links work correctly. We also follow up on all niche link placements to ensure your website receives do-follow links, which are crucial.</p></div></div>
+  <div class="step-item"><div class="step-num">07</div><div class="step-content"><h4>REPORTING AND DOCUMENTATION</h4><p>Your business and team will receive a detailed report including the details of your niche edits. This report shows anchor text and links chosen and provides you and your team with an easy link to view the placement.</p></div></div>
+</div>
+
+<hr class="div">
+
+<!-- SERVICE PROCESS -->
+<div class="sec-title">OUR NICHE EDIT SERVICE PROCESS</div>
+<div class="sec-sub">ELITESEO offers a customized approach based on your industry and current backlink profile.</div>
+<div class="process-item"><h4>We Handle the Outreach</h4><p>Once your niche edit order is placed and details are submitted, our team works on finding relevant sites. Finding existing articles on relevant websites that align with or complement your industry is vital to successfully integrating niche edits into your existing linking strategy. Once we find a site that is a good fit, we reach out and start a discussion. Our team handles all outreach tasks, including negotiations and processes.</p></div>
+<div class="process-item alt"><h4>We Update the Content</h4><p>Our niche edit team will look for ways to fit your link consistently into the existing page or post. Making niche edits may require updating existing content, which means putting our high-quality content writers and editors to work. Our strategic link placement process includes identifying the optimal placement, anchor text, and linking destination.</p></div>
+<div class="process-item"><h4>You Get Quality Links</h4><p>Once the content is submitted to the website owners, our team handles all the site's follow-up revision requests. Once the placement is live, we provide a full report. We'll also continue tracking how the niche edits affect progress toward your goals while evaluating additional opportunities.</p></div>
+
+<hr class="div">
+
+<!-- WHY CHOOSE -->
+<div class="sec-title">WHY CHOOSE ELITESEO'S NICHE EDIT SERVICE</div>
+<div class="sec-sub">We have the expertise needed and prioritize customized, personalized approaches that get your business the desired results.</div>
+<div class="why-grid">
+  <div class="why"><h4>WE BUILD CUSTOMIZABLE NICHE EDIT LINKS</h4><p>At ELITESEO, we focus on building customizable niche edits designed to deliver valuable results for your business. Whether you're in the legal, real estate, or restoration industries, we carefully select placements that are highly relevant to your target audience and contribute meaningfully to your overall SEO strategy.</p></div>
+  <div class="why"><h4>WE'RE HIGHLY SELECTIVE</h4><p>Our niche edits services are highly selective and prioritize high-quality, relevant content and link placements. Strategically placed niche edits benefit your website's ranking. Using a highly selective process, we can help you beat your competitor's link placements.</p></div>
+  <div class="why"><h4>OUR TEAM FOCUSES ON DATA-DRIVEN RESULTS</h4><p>When we build niche edit links, we use a data-driven approach. Our team aims to elevate your SEO link-building strategy using effective techniques that have delivered strong results for many clients. We review key performance data and integrate it to help improve your rankings and enhance brand visibility.</p></div>
+</div>
+
+<hr class="div">
+
+<!-- REVIEWS -->
+<div class="sec-title">⭐ VERIFIED REVIEWS FROM BHW MEMBERS</div>
+<div class="sec-sub">All reviews from verified BHW members — review copies and paid orders. Posted verbatim.</div>
+<div class="reviews">
+  <div class="rv"><div class="rv-head"><span class="rv-name">HenryObi</span><span class="rv-date">Apr 16, 2025 · #21</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 72</span><span class="pill">5-day TAT</span><span class="pill">Niche Relevant</span></div><div class="rv-text">"Link placed on a post very relevant for the niche of my website. DR 72, ranking for thousands of keywords, tens of thousands of Google traffic. Rate the service good for kind and delivery time."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">jamie3000</span><span class="rv-date">Apr 17, 2025 · #22</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 72</span><span class="pill">47.3K/mo</span><span class="pill">Real Business</span></div><div class="rv-text">"These are links from a website that is actually a real business with ads etc. Not just some link farm. I would buy these links. Excellent service."</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">akaseo</span><span class="rv-date">Apr 20, 2025 · #27</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill">A+++</span><span class="pill">Top Quality</span><span class="pill">Bulk Planned</span></div><div class="rv-text">"Quality of the links is excellent, sites are all as described. Good communication, and above all TOP QUALITY LINKS. Will be placing a bulk order soon."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">georgetoons</span><span class="rv-date">Apr 23, 2025 · #30</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 72</span><span class="pill">Indexed</span><span class="pill">Delivered Early</span></div><div class="rv-text">"Link placed naturally on my provided anchor. Content well written and fit perfectly. Work delivered before specified time. Great service, thank you OP and GLWS!"</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">Robottheman</span><span class="rv-date">Apr 26, 2025 · #35</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 72</span><span class="pill">47.3K/mo</span><span class="pill">Authority Feel</span></div><div class="rv-text">"Well-established, high-traffic domain. Content where my link was placed flowed naturally — organic instead of forced. Polite, friendly, very professional throughout."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">alonelywriter</span><span class="rv-date">Apr 27, 2025 · #36</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 68</span><span class="pill"><strong>DA</strong> 55</span><span class="pill">900 RDs</span><span class="pill">12.5K traffic</span></div><div class="rv-text">"Exceeded my expectations. Natural placement, anchor text exactly as asked. Not your typical link farm. The real deal if you're serious about your money site."</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">Beklink</span><span class="rv-date">Apr 27, 2025 · #38</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 36</span><span class="pill">16.8K/mo</span><span class="pill">Human Written</span></div><div class="rv-text">"Placed on a post highly relevant to my keyword. Content looks human written. My link was inserted perfectly inside the article. Highly recommend this service."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">xxblackxx</span><span class="rv-date">Apr 30, 2025 · #49</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DA</strong> 54</span><span class="pill"><strong>DR</strong> 51</span><span class="pill">7-Year-Old Post</span></div><div class="rv-text">"7-year-old blog post, 800+ words, naturally integrated. No 'Write for Us' flags. Detailed report with screenshots. Cost-effective with the 40% discount."</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">javadth</span><span class="rv-date">Apr 29, 2025 · #47</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill">SA 34</span><span class="pill">40K traffic/mo</span><span class="pill">MOZ DA 25</span></div><div class="rv-text">"Very high quality, high authority live journal website. 40k organic traffic per month. Seller support is quick and always here to help. I recommend him."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">Ozzyzig</span><span class="rv-date">Jul 9, 2025 · #82</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 25</span><span class="pill">Already Indexed</span><span class="pill">Niche Specific</span></div><div class="rv-text">"Extremely well written article. Already indexed in Google. Site actually related to my niche — not thrown onto some random multi-niche site. Highly recommended."</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">JB2302</span><span class="rv-date">Jul 10, 2025 · #84</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill">50K+ Social</span><span class="pill">Indexed</span><span class="pill">Not Spammed</span></div><div class="rv-text">"Blog had 50k+ social followers. Post indexed. Not spammed with posts for backlinks. I believe it is a positive link for my SEO."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">ALLSMMNET</span><span class="rv-date">Mar 20, 2026 · #96</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DA</strong> 40+</span><span class="pill">Guest Post</span><span class="pill">Topic Specific</span></div><div class="rv-text">"DA 40+ website selected specifically for my topic. Article large and perfectly suited. I recommend the guest post services offered by this seller!"</div></div>
+  <div class="rv"><div class="rv-head"><span class="rv-name">adwaitk007</span><span class="rv-date">Mar 25, 2026 · #101</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DA</strong> 30</span><span class="pill"><strong>PA</strong> 28</span><span class="pill">Guest Post</span></div><div class="rv-text">"Article detailed and quality. Placement looks natural within the content. Very satisfied with site quality, content depth, and overall metrics."</div></div>
+  <div class="rv alt"><div class="rv-head"><span class="rv-name">dvc</span><span class="rv-date">Mar 25, 2026 · #102</span></div><div class="stars">★★★★★</div><div class="pills"><span class="pill"><strong>DR</strong> 38</span><span class="pill">SEMrush 22</span><span class="pill">Dedicated Niche</span></div><div class="rv-text">"Dedicated category for my exact niche — huge plus. Anchor placement natural. All posts on blog seemed legit. Great service — 100% recommend."</div></div>
+</div>
+
+<!-- CALLOUT QUOTES -->
+<div class="sec-title" style="margin-top:.5rem">🏆 WHAT OUR BUYERS SAY — HIGHLIGHTED</div>
+<div class="quote-callout"><div class="q">"These are links from a website that is actually a real business with ads etc. Not just some link farm. <strong>I would buy these links."</strong></div><div class="attr">— jamie3000, Elite Member | Executive VIP | DR 72, 47.3K Traffic/mo</div></div>
+<div class="quote-callout"><div class="q">"<strong>This service is the real deal</strong> if you're serious about strengthening your money site."</div><div class="attr">— alonelywriter, Elite Member | Jr. Executive VIP | DR 68, DA 55, 900 RDs, 12.5K Traffic</div></div>
+<div class="quote-callout"><div class="q">"All in all <strong>A+++.</strong> Good communication, and above all <strong>TOP QUALITY LINKS.</strong> Will be placing a bulk order soon."</div><div class="attr">— akaseo, Elite Member</div></div>
+<div class="quote-callout"><div class="q">"The site is actually related to my niche — not thrown onto some random multi-niche site. <strong>A highly recommended service."</strong></div><div class="attr">— Ozzyzig, Elite Member | Jr. Executive VIP</div></div>
+
+<hr class="div">
+
+<!-- OBJECTIONS -->
+<div class="sec-title">💬 REAL TALK — OBJECTIONS ANSWERED HONESTLY</div>
+<div class="sec-sub">Questions people have but don't always ask. Answered directly.</div>
+<div class="obj-item"><div class="obj-q">💬 "Your prices are higher than other sellers on BHW."</div><div class="obj-a">Yes — and intentionally so. Cheap niche edits come from cheap sites: recycled link farms, "Write for Us" networks, or sites that remove your link after 30 days. One good link from a real, niche-relevant, high-traffic site is worth more than ten cheap ones — and won't put your site at risk. You get what you pay for in link building, and you pay twice when you go cheap the first time.</div></div>
+<div class="obj-item"><div class="obj-q">💬 "I've seen DR 70+ links for half the price elsewhere."</div><div class="obj-a">A DR 70 score means nothing if the site has zero niche relevance, 200 outbound links on every page, or a "Write for Us" flag that Google has already catalogued. We target the right site — not the highest-metric site. Our documented results show placements on DR 25–36 niche-specific sites producing measurable ranking movement. Relevance is what converts.</div></div>
+<div class="obj-item"><div class="obj-q">💬 "How do I know the link won't disappear in 3 months?"</div><div class="obj-a">All placements are permanent — this is non-negotiable in our outreach process. We negotiate this explicitly with site owners before any link goes live. If a link were ever removed, we would replace it. Full stop.</div></div>
+<div class="obj-item"><div class="obj-q">💬 "I need to see a sample before I commit."</div><div class="obj-a">Completely reasonable. DM us with your niche and target keyword. We'll show you examples of the types of sites and placements you can expect — metrics, content quality, and placement style — so you can make an informed decision before spending a penny.</div></div>
+<div class="obj-item"><div class="obj-q">💬 "What if my niche is competitive or unusual?"</div><div class="obj-a">We work across most niches. For very niche or grey-area verticals, DM us first and we'll tell you honestly whether we can deliver. If we can't, we'll say so upfront rather than take your money and underdeliver.</div></div>
+<div class="obj-item"><div class="obj-q">💬 "What if I'm not happy with the placement?"</div><div class="obj-a">If a placement genuinely doesn't meet the criteria we've outlined — wrong niche, metrics don't match, or insertion looks forced — we will make it right. Communication stays open throughout the entire process.</div></div>
+
+<hr class="div">
+
+<!-- ORDER FLOW -->
+<div class="sec-title">🗓 WHAT HAPPENS AFTER YOU DM</div>
+<div class="sec-sub">No confusion. No delays. Here's the exact order flow from first message to confirmed placement.</div>
+<div class="flow-steps">
+  <div class="flow-step"><div class="fs-num">STEP 1</div><div class="fs-title">You DM @theeliteseo</div><div class="fs-desc">Send your target URL, anchor text, niche, and number of links. Response within 24 hours — usually much faster.</div></div>
+  <div class="flow-step alt"><div class="fs-num">STEP 2</div><div class="fs-title">We Confirm the Scope</div><div class="fs-desc">We confirm niche inventory, give you an estimated delivery window, and answer any questions before you commit. No pressure, no hard sell.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 3</div><div class="fs-title">Payment & Kick-Off</div><div class="fs-desc">Once you're happy to proceed, payment is made and the search begins immediately. We don't sit on orders.</div></div>
+  <div class="flow-step alt"><div class="fs-num">STEP 4</div><div class="fs-title">Site Found & Outreach Started</div><div class="fs-desc">We identify and vet the right host site against our 27-point checklist. Outreach begins. You'll receive an update if your input is needed.</div></div>
+  <div class="flow-step"><div class="fs-num">STEP 5</div><div class="fs-title">Link Inserted & Verified</div><div class="fs-desc">Your link goes live. We verify: do-follow, indexed, natural placement, correct URL. No order closes until every checkpoint is green.</div></div>
+  <div class="flow-step alt"><div class="fs-num">STEP 6</div><div class="fs-title">Full Report Delivered</div><div class="fs-desc">You receive the complete report within the agreed window. Everything documented, verifiable, and yours to keep.</div></div>
+</div>
+<div class="flow-step" style="margin-bottom:1rem;border-left-color:#FF6B35"><div class="fs-num" style="color:#FF6B35">STEP 7</div><div class="fs-title">You Watch the Rankings Move</div><div class="fs-desc">Most clients see initial signals within 2–4 weeks of indexing. Meaningful ranking movement follows within 4–12 weeks. Repeat buyers start their next order at this stage.</div></div>
+
+<!-- FREE CONSULTATION -->
+<div class="consult-box">
+  <h3>🆓 FREE NICHE CONSULTATION — BEFORE YOU ORDER</h3>
+  <p>Not sure if this service is right for your site? DM us your URL and target keyword. We'll assess your niche, current link profile, and tell you honestly what to expect.</p>
+  <div class="cta-line">No charge. No obligation. Just a straight answer.</div>
+</div>
+
+<hr class="div">
+
+<!-- FAQ -->
+<div class="sec-title">❓ FREQUENTLY ASKED QUESTIONS</div>
+<div class="faq-grid">
+  <div class="faq-item"><div class="fq">Are the links permanent?</div><div class="fa">Yes. All placements are permanent. No rotation, no removal after 30 or 60 days.</div></div>
+  <div class="faq-item"><div class="fq">Why only one tier for niche edits?</div><div class="fa">Because relevancy is the single most important factor — not DA or DR. We find the right site, not the highest-scoring one.</div></div>
+  <div class="faq-item"><div class="fq">Can I provide my own anchor text?</div><div class="fa">Yes. You provide your target URL and preferred anchor. Placed exactly as requested, naturally within the surrounding content.</div></div>
+  <div class="faq-item"><div class="fq">What niches do you work with?</div><div class="fa">Legal, real estate, SaaS, finance, health, ecommerce, local services, and more. DM for grey-area niches to confirm availability.</div></div>
+  <div class="faq-item"><div class="fq">What's included in the report?</div><div class="fa">Live URL, anchor text, host site traffic screenshots, DR/DA, referring domains, do-follow status, and indexing confirmation.</div></div>
+  <div class="faq-item"><div class="fq">How long until ranking results?</div><div class="fa">Most clients see movement in 4–12 weeks. Documented: Page 7 to Page 1 in 45 days on a $50/click buyer keyword.</div></div>
+  <div class="faq-item"><div class="fq">Do you accept bulk orders?</div><div class="fa">Yes. For 50+ links per order, contact us for custom bulk pricing options.</div></div>
+  <div class="faq-item"><div class="fq">How do I claim the 40% discount?</div><div class="fa">Mention this thread when you DM to place your order. Discount applied immediately — no code needed.</div></div>
+</div>
+
+<hr class="div">
+
+<!-- GAMING CTA -->
+<div class="cta">
+  <h2>🎯 LOCK. AIM. FIRE.</h2>
+  <h3>READY TO CLIMB THE LEADERBOARD?</h3>
+  <div class="desc">Your competitors are already building links. Every day without a precision backlink strategy is a position lost on the SERP. The 40% discount window is open — take your shot.</div>
+  <div class="dm-box">Target URL &nbsp;·&nbsp; Anchor Text &nbsp;·&nbsp; Niche &nbsp;·&nbsp; Number of Links</div><br>
+  <div style="font-size:13px;color:#a0a090;margin-bottom:10px">DM <strong style="color:#FFD700">@theeliteseo</strong> on BHW or reply to this thread to place your order.</div>
+  <div class="warn">⏳ 40% Off is a limited-window operation. Don't miss your shot.</div>
+  <div class="handle">@theeliteseo &nbsp;·&nbsp; Trusted BHW Seller &nbsp;·&nbsp; 15+ Verified Reviews &nbsp;·&nbsp; 24hr Response &nbsp;·&nbsp; Manual Outreach Every Time</div>
+</div>
+
+<div style="text-align:center;font-size:11px;color:#1a1a1a;margin-top:1.2rem">All reviews from verified BHW members. Results vary by niche competition and existing domain strength. No PBNs. No automation. 100% manual outreach — every order, every time.</div>
+
+</div>
+</body>
+</html>
